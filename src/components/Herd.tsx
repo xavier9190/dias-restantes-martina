@@ -104,6 +104,108 @@ function MiniHorse({ x, y, scale = 1, flip = false }: MiniAnimalProps) {
   );
 }
 
+function MiniSheep({ x, y, scale = 1, flip = false }: MiniAnimalProps) {
+  const transform = flip
+    ? `translate(${x} ${y}) scale(${-scale} ${scale})`
+    : `translate(${x} ${y}) scale(${scale})`;
+
+  return (
+    <g transform={transform}>
+      <ellipse cx="0" cy="14" rx="13" ry="3.4" fill="#166534" opacity="0.22" />
+      {/* Perninhas pêssego com casquinhos marrons */}
+      <rect x="-9" y="6.5" width="3.6" height="7" rx="1.4" fill="#FED7AA" stroke="#4A332D" strokeWidth="1.1" />
+      <rect x="-3" y="7" width="3.6" height="6.8" rx="1.4" fill="#FED7AA" stroke="#4A332D" strokeWidth="1.1" />
+      <rect x="4" y="6.5" width="3.6" height="7" rx="1.4" fill="#FED7AA" stroke="#4A332D" strokeWidth="1.1" />
+      <rect x="-9" y="11.6" width="3.6" height="2" rx="0.9" fill="#5C4033" />
+      <rect x="-3" y="11.8" width="3.6" height="2" rx="0.9" fill="#5C4033" />
+      <rect x="4" y="11.6" width="3.6" height="2" rx="0.9" fill="#5C4033" />
+
+      {/* Rabinho fofo */}
+      <circle cx="13" cy="1" r="2.6" fill="#FFFDF9" stroke="#4A332D" strokeWidth="1.1" />
+
+      {/* Corpo fofinho de lã */}
+      <path
+        d="M-11 2 C-13 -2 -10 -7 -5 -7 C-2 -9 4 -9 7 -7 C12 -7 14 -2 12 2 C14 6 10 9 5 8 C2 10 -4 10 -7 8 C-12 9 -14 5 -11 2 Z"
+        fill="#FFFDF9"
+        stroke="#4A332D"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+
+      {/* Orelha esquerda */}
+      <ellipse
+        cx="-11"
+        cy="-4.5"
+        rx="3.4"
+        ry="1.7"
+        fill="#FED7AA"
+        stroke="#4A332D"
+        strokeWidth="1.05"
+        transform="rotate(-18 -11 -4.5)"
+      />
+      <ellipse
+        cx="-11"
+        cy="-4.3"
+        rx="2"
+        ry="0.8"
+        fill="#FDA4AF"
+        transform="rotate(-18 -11 -4.3)"
+      />
+
+      {/* Topete de lã da cabeça */}
+      <path
+        d="M-9 -6 C-10 -11 -5 -14 -1 -12 C2 -14 7 -11 6 -6 Z"
+        fill="#FFFDF9"
+        stroke="#4A332D"
+        strokeWidth="1.15"
+      />
+
+      {/* Rostinho */}
+      <ellipse cx="-2" cy="-3.5" rx="6.5" ry="5.5" fill="#FFEDD5" stroke="#4A332D" strokeWidth="1.15" />
+      {/* Bochechas rosadas */}
+      <ellipse cx="-5.8" cy="-2" rx="1.5" ry="0.9" fill="#FDA4AF" opacity="0.85" />
+      <ellipse cx="1.6" cy="-2" rx="1.5" ry="0.9" fill="#FDA4AF" opacity="0.85" />
+      {/* Olhos */}
+      <circle cx="-4.3" cy="-4.3" r="1.15" fill="#291D19" />
+      <circle cx="0.2" cy="-4.3" r="1.15" fill="#291D19" />
+      <circle cx="-4.6" cy="-4.7" r="0.38" fill="#FFFFFF" />
+      <circle cx="-0.1" cy="-4.7" r="0.38" fill="#FFFFFF" />
+      {/* Narizinho e sorriso */}
+      <path d="M-2.8 -2.8 L-2 -2 L-1.2 -2.8" fill="none" stroke="#FB7185" strokeWidth="0.9" strokeLinecap="round" />
+      <path d="M-3.3 -1.4 Q-2 -0.4 -0.7 -1.4" fill="none" stroke="#4A332D" strokeWidth="0.85" strokeLinecap="round" />
+
+      {/* Orelha direita */}
+      <ellipse
+        cx="5.2"
+        cy="-4.5"
+        rx="3.4"
+        ry="1.7"
+        fill="#FED7AA"
+        stroke="#4A332D"
+        strokeWidth="1.05"
+        transform="rotate(18 5.2 -4.5)"
+      />
+      <ellipse
+        cx="5.2"
+        cy="-4.3"
+        rx="2"
+        ry="0.8"
+        fill="#FDA4AF"
+        transform="rotate(18 5.2 -4.3)"
+      />
+
+      {/* Franjinha de lã sobre a testa */}
+      <path
+        d="M-7.5 -7 C-6 -9.5 -3 -8.5 -2 -7.2 C-0.5 -9 2.5 -9 4 -6.8"
+        fill="#FFFDF9"
+        stroke="#4A332D"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
 export function Herd() {
   return (
     <svg
@@ -113,16 +215,22 @@ export function Herd() {
       className="pointer-events-none absolute inset-x-0 top-0 z-10 h-full w-full"
     >
       {/* 4 vaquinhas malhadas pastando */}
-      <MiniCow x={68} y={63} scale={0.98} />
-      <MiniCow x={128} y={40} scale={0.96} />
-      <MiniCow x={228} y={32} scale={0.94} flip />
-      <MiniCow x={332} y={62} scale={0.98} flip />
+      <MiniCow x={62} y={56} scale={0.94} />
+      <MiniCow x={126} y={35} scale={0.92} />
+      <MiniCow x={232} y={28} scale={0.9} flip />
+      <MiniCow x={338} y={58} scale={0.94} flip />
 
       {/* 4 cavalinhos dourados minúsculos */}
-      <MiniHorse x={178} y={18} scale={0.9} />
-      <MiniHorse x={274} y={20} scale={0.9} />
-      <MiniHorse x={162} y={76} scale={0.96} />
-      <MiniHorse x={252} y={73} scale={0.96} />
+      <MiniHorse x={178} y={16} scale={0.86} />
+      <MiniHorse x={278} y={18} scale={0.86} />
+      <MiniHorse x={156} y={76} scale={0.92} />
+      <MiniHorse x={252} y={74} scale={0.92} />
+
+      {/* 4 ovelhinhas fofas pastando no cercado */}
+      <MiniSheep x={102} y={78} scale={0.92} />
+      <MiniSheep x={204} y={54} scale={0.94} />
+      <MiniSheep x={302} y={42} scale={0.88} flip />
+      <MiniSheep x={296} y={79} scale={0.92} flip />
     </svg>
   );
 }

@@ -80,6 +80,11 @@
   will-change: transform;
 }
 
+.animate-mascot-sheep {
+  animation: mascot-float 4.7s ease-in-out -0.9s infinite;
+  will-change: transform;
+}
+
 .animate-mascot-cow {
   animation: mascot-float 5.1s ease-in-out -1.7s infinite;
   will-change: transform;
@@ -103,6 +108,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-mascot-horse,
+  .animate-mascot-sheep,
   .animate-mascot-cow,
   .animate-twinkle,
   .animate-cloud-drift,
