@@ -1,5 +1,57 @@
+import { useEffect, useState } from 'react';
+import { Counter } from './components/Counter';
+import { Fence } from './components/Fence';
+import { Field } from './components/Field';
+import { Mascots } from './components/Mascots';
+import { Sky } from './components/Sky';
+import { ThemeToggle } from './components/ThemeToggle';
+import { TARGET_DATE } from './config';
+import { getCountdown } from './lib/countdown';
+import { applyThemeColorMeta, getAutoTheme, type ThemeMode } from './lib/theme';
+
 export default function App() {
+  const [countdown, setCountdown] = useState(() =>
+    getCountdown(new Date(), TARGET_DATE)
+  );
+  // Ao abrir o app, sempre usa o horário real do dispositivo (sem persistir escolha manual)
+  const [theme, setTheme] = useState<ThemeMode>(() => getAutoTheme(new Date()));
+
+  useEffect(() => {
+    applyThemeColorMeta(theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const refreshCountdown = () => {
+      setCountdown(getCountdown(new Date(), TARGET_DATE));
+    };
+
+    const intervalId = window.setInterval(refreshCountdown, 60_000);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        refreshCountdown();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, []);
+
   return (
-    <main className="relative h-[100dvh] w-full overflow-hidden bg-[#FBCFE8]" />
+    <main className="relative h-[100dvh] w-full overflow-hidden">
+      <Sky theme={theme} countdownState={countdown.state} />
+
+      <ThemeToggle
+        theme={theme}
+        onToggle={() => setTheme((prev) => (prev === 'day' ? 'night' : 'day'))}
+      />
+
+      <Counter countdown={countdown} />
+      <Mascots />
+      <Field />
+      <Fence />
+    </main>
   );
 }
