@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Counter } from './components/Counter';
 import { Fence } from './components/Fence';
 import { Field } from './components/Field';
+import { InstallModal } from './components/InstallModal';
 import { Mascots } from './components/Mascots';
+import { NotificationBell } from './components/NotificationBell';
 import { Sky } from './components/Sky';
 import { ThemeToggle } from './components/ThemeToggle';
 import { TARGET_DATE } from './config';
@@ -15,6 +17,7 @@ export default function App() {
   );
   // Ao abrir o app, sempre usa o horário real do dispositivo (sem persistir escolha manual)
   const [theme, setTheme] = useState<ThemeMode>(() => getAutoTheme(new Date()));
+  const [pushSubscribed, setPushSubscribed] = useState(false);
 
   useEffect(() => {
     applyThemeColorMeta(theme);
@@ -43,6 +46,7 @@ export default function App() {
     <main className="relative h-[100dvh] w-full overflow-hidden">
       <Sky theme={theme} countdownState={countdown.state} />
 
+      <NotificationBell externalSubscribed={pushSubscribed} />
       <ThemeToggle
         theme={theme}
         onToggle={() => setTheme((prev) => (prev === 'day' ? 'night' : 'day'))}
@@ -52,6 +56,8 @@ export default function App() {
       <Mascots />
       <Field />
       <Fence />
+
+      <InstallModal onSubscriptionChange={setPushSubscribed} />
     </main>
   );
 }
