@@ -10,6 +10,7 @@ export function Mascots() {
           src="/cavalo.png"
           alt="Cavalinho mascote"
           draggable={false}
+          fetchPriority="high"
           className="h-full w-full object-contain drop-shadow-[0_8px_14px_rgba(15,23,42,0.18)]"
         />
       </div>
@@ -20,6 +21,7 @@ export function Mascots() {
           src="/vaquinha.png"
           alt="Vaquinha mascote"
           draggable={false}
+          fetchPriority="high"
           className="h-full w-full scale-[1.24] object-contain drop-shadow-[0_8px_14px_rgba(15,23,42,0.18)]"
         />
       </div>

@@ -87,18 +87,18 @@ export function Counter({ countdown }: CounterProps) {
   return (
     <section
       aria-live="polite"
-      className="relative z-20 flex flex-col items-center px-4 pt-[9.6dvh] text-center text-white"
+      className="relative z-20 flex flex-col items-center px-4 pt-[11.6dvh] text-center text-white"
     >
       <div
-        className="font-bold leading-[0.95] tabular-nums tracking-tight drop-shadow-[0_5px_14px_rgba(15,23,42,0.26)]"
-        style={{ fontSize: 'clamp(4.9rem, 15dvh, 9.6rem)' }}
+        className="font-bold leading-[0.94] tabular-nums tracking-tight drop-shadow-[0_5px_14px_rgba(15,23,42,0.3)]"
+        style={{ fontSize: 'clamp(5.1rem, 15.6dvh, 10.2rem)' }}
       >
         {mainNumber}
       </div>
 
       <h1
-        className="mt-[1.4dvh] font-semibold leading-[1.14] drop-shadow-[0_3px_10px_rgba(15,23,42,0.24)]"
-        style={{ fontSize: 'clamp(1.6rem, 4.15dvh, 2.95rem)' }}
+        className="mt-[1.4dvh] font-bold leading-[1.14] drop-shadow-[0_3px_10px_rgba(15,23,42,0.32)]"
+        style={{ fontSize: 'clamp(1.65rem, 4.25dvh, 3rem)' }}
       >
         <span className="block">{unitLabel}</span>
         <span className="block">Martina nascer</span>
@@ -106,7 +106,7 @@ export function Counter({ countdown }: CounterProps) {
 
       {!isHoursOnly && (
         <p
-          className="mt-[0.8dvh] font-medium tabular-nums text-white/95 drop-shadow-[0_2px_6px_rgba(15,23,42,0.22)]"
+          className="mt-[0.8dvh] font-semibold tabular-nums text-white drop-shadow-[0_2px_7px_rgba(15,23,42,0.32)]"
           style={{ fontSize: 'clamp(0.88rem, 1.85dvh, 1.18rem)' }}
         >
           {hoursSubtitle}

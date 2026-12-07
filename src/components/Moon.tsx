@@ -2,7 +2,8 @@ export function Moon() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-[max(0.85rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 flex items-center justify-center"
+      className="pointer-events-none absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
+      style={{ top: 'max(0.85rem, 2.2dvh, env(safe-area-inset-top))' }}
     >
       <div className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center">
         <div

@@ -185,7 +185,7 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
           <img
             src="/vaquinha.png"
             alt=""
-            className="h-11 w-11 scale-115 object-contain drop-shadow-sm"
+            className="h-11 w-11 scale-135 object-contain drop-shadow-sm"
           />
         </div>
 
@@ -234,7 +234,7 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
                   type="button"
                   disabled={busy}
                   onClick={handleInstallClick}
-                  className="w-full rounded-2xl bg-pink-500 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-600 active:scale-[0.98] disabled:opacity-60"
+                  className="w-full rounded-2xl bg-pink-700 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-800 active:scale-[0.98] disabled:opacity-60"
                 >
                   {busy ? 'Abrindo instalador...' : 'Instalar app'}
                 </button>
@@ -245,7 +245,7 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
                     writeFlag(INSTALL_SEEN_KEY);
                     setStep('notify');
                   }}
-                  className="w-full rounded-2xl bg-pink-500 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-600 active:scale-[0.98]"
+                  className="w-full rounded-2xl bg-pink-700 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-800 active:scale-[0.98]"
                 >
                   Ativar avisos diários
                 </button>
@@ -284,7 +284,7 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
                 type="button"
                 disabled={busy}
                 onClick={handleEnableNotifications}
-                className="w-full rounded-2xl bg-pink-500 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-600 active:scale-[0.98] disabled:opacity-60"
+                className="w-full rounded-2xl bg-pink-700 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-800 active:scale-[0.98] disabled:opacity-60"
               >
                 {busy ? 'Ativando...' : 'Ativar avisos'}
               </button>
@@ -315,7 +315,7 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
             <button
               type="button"
               onClick={dismissModal}
-              className="mt-4 w-full rounded-2xl bg-pink-500 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-600"
+              className="mt-4 w-full rounded-2xl bg-pink-700 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-800"
             >
               Tudo bem
             </button>
@@ -337,7 +337,7 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
             <button
               type="button"
               onClick={dismissModal}
-              className="mt-4 w-full rounded-2xl bg-pink-500 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-600"
+              className="mt-4 w-full rounded-2xl bg-pink-700 px-4 py-3 text-base font-bold text-white shadow-md transition hover:bg-pink-800"
             >
               Ver contagem
             </button>

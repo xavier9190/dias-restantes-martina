@@ -2,7 +2,8 @@ export function Sun() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-[max(0.85rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 flex items-center justify-center"
+      className="pointer-events-none absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
+      style={{ top: 'max(0.85rem, 2.2dvh, env(safe-area-inset-top))' }}
     >
       <div className="relative flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center">
         <div

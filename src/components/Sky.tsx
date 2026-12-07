@@ -35,22 +35,22 @@ export function Sky({ theme, countdownState }: SkyProps) {
       className="pointer-events-none absolute inset-0 overflow-hidden"
       style={{
         background:
-          'linear-gradient(180deg, #FBCFE8 0%, #FCE7F3 46%, #FDF2F8 72%, #FDF2F8 100%)',
+          'linear-gradient(180deg, #FBCFE8 0%, #FBD6EA 42%, #FCE7F3 70%, #FDF2F8 100%)',
       }}
     >
       {/* Domo semicircular invertido no topo (~38% da altura) com dissolução suave no rosa */}
       <div
-        className="absolute -top-[4%] left-1/2 -translate-x-1/2 w-[142%] h-[42%] overflow-hidden transition-all duration-700"
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[142%] h-[38.5%] overflow-hidden transition-all duration-700"
         style={{
           borderBottomLeftRadius: '50% 82%',
           borderBottomRightRadius: '50% 82%',
           background: isDay
-            ? 'linear-gradient(180deg, #60A5FA 0%, #93C5FD 48%, #BAE6FD 78%, rgba(251, 207, 232, 0) 100%)'
+            ? 'linear-gradient(180deg, #60A5FA 0%, #93C5FD 50%, #BAE6FD 80%, rgba(251, 207, 232, 0) 100%)'
             : 'linear-gradient(180deg, #0B132B 0%, #1E293B 54%, #3B426E 84%, rgba(251, 207, 232, 0) 100%)',
           WebkitMaskImage:
-            'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 70%, rgba(0,0,0,0) 100%)',
+            'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 72%, rgba(0,0,0,0) 100%)',
           maskImage:
-            'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 70%, rgba(0,0,0,0) 100%)',
+            'linear-gradient(180deg, rgba(0,0,0,1) 0%, rgba(0,0,0,0.94) 72%, rgba(0,0,0,0) 100%)',
         }}
       >
         {isDay ? <Sun /> : (

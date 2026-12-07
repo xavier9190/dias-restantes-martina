@@ -162,7 +162,7 @@ export function NotificationBell({
                     type="button"
                     disabled={busy}
                     onClick={handleSubscribe}
-                    className="w-full rounded-xl bg-pink-500 px-3 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-pink-600 disabled:opacity-60"
+                    className="w-full rounded-xl bg-pink-700 px-3 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-pink-800 disabled:opacity-60"
                   >
                     {busy ? 'Ativando...' : 'Ativar avisos'}
                   </button>
