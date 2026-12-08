@@ -17,7 +17,7 @@ import {
  * 1) Delete este arquivo (`src/dev/NotificationTestDebug.tsx`).
  * 2) Em `src/App.tsx`, remova as linhas marcadas com `[TEMP NOTIFY DEBUG]`.
  */
-export const ENABLE_NOTIFICATION_TEST_DEBUG = true;
+export const ENABLE_NOTIFICATION_TEST_DEBUG = false;
 
 interface NotificationTestDebugProps {
   countdown: CountdownResult;
