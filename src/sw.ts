@@ -53,14 +53,24 @@ self.addEventListener('push', (event: PushEvent) => {
     }
   }
 
+  const options: NotificationOptions & {
+    renotify?: boolean;
+    vibrate?: number[];
+  } = {
+    body: payload.body,
+    icon: '/icons/icon-192.png',
+    badge: '/icons/badge-72.png',
+    tag: 'martina-countdown',
+    renotify: true,
+    vibrate: [200, 100, 200],
+    data: { url: payload.url || '/' },
+  };
+
   event.waitUntil(
-    self.registration.showNotification(payload.title || 'Contagem da Martina', {
-      body: payload.body,
-      icon: '/icons/icon-192.png',
-      badge: '/icons/badge-72.png',
-      tag: 'martina-countdown',
-      data: { url: payload.url || '/' },
-    })
+    self.registration.showNotification(
+      payload.title || 'Contagem da Martina',
+      options
+    )
   );
 });
 

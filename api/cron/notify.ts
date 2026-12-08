@@ -80,7 +80,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     await Promise.allSettled(
       subscriptions.map(async ({ id, subscription }) => {
         try {
-          await webpush.sendNotification(subscription, payload);
+          await webpush.sendNotification(subscription, payload, {
+            urgency: 'high',
+            TTL: 60 * 60 * 6,
+          });
           sent += 1;
         } catch (err) {
           const statusCode =

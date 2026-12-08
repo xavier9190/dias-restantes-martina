@@ -14,10 +14,17 @@ export interface PushSubscriptionRecord {
 }
 
 export function getRedisClient(): Redis {
-  if (!process.env.UPSTASH_REDIS_REST_URL || !process.env.UPSTASH_REDIS_REST_TOKEN) {
-    throw new Error('Variáveis UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN não configuradas.');
+  const url =
+    process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
+  const token =
+    process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+
+  if (!url || !token) {
+    throw new Error(
+      'Variáveis UPSTASH_REDIS_REST_URL / KV_REST_API_URL não configuradas.'
+    );
   }
-  return Redis.fromEnv();
+  return new Redis({ url, token });
 }
 
 export function hashEndpoint(endpoint: string): string {
