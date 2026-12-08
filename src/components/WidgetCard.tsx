@@ -245,33 +245,43 @@ export function WidgetCard({
   const isDay = theme === 'day';
   const isParty = countdown.state === 'today' || countdown.state === 'born';
   const isSmall = size === 'small';
-  const { state, days, hours, minutes } = countdown;
+  const { state, days, hours, minutes, seconds, milliseconds } = countdown;
+
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad3 = (n: number) => String(n).padStart(3, '0');
 
   const isDaysZero = state === 'counting' && days === 0;
-  const isMinutesOnly = isDaysZero && hours === 0;
-  const mainNumber = isMinutesOnly
-    ? minutes > 0
+  const isHoursZero = isDaysZero && hours === 0;
+  const isMinutesZero = isHoursZero && minutes === 0;
+  const mainNumber = isMinutesZero
+    ? String(seconds)
+    : isHoursZero
       ? String(minutes)
-      : '< 1'
-    : isDaysZero
-      ? String(hours)
-      : String(days);
-  const unitText = isMinutesOnly
-    ? minutes <= 1
-      ? 'minuto para a Martina nascer'
-      : 'minutos para a Martina nascer'
-    : isDaysZero
-      ? hours === 1
-        ? 'hora para a Martina nascer'
-        : 'horas para a Martina nascer'
-      : days === 1
-        ? 'dia para a Martina nascer'
-        : 'dias para a Martina nascer';
-  const subText = isMinutesOnly
-    ? null
-    : isDaysZero
-      ? `e ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`
-      : `e ${hours}h ${String(minutes).padStart(2, '0')}min`;
+      : isDaysZero
+        ? String(hours)
+        : String(days);
+  const unitText = isMinutesZero
+    ? seconds === 1
+      ? 'segundo para a Martina nascer'
+      : 'segundos para a Martina nascer'
+    : isHoursZero
+      ? minutes === 1
+        ? 'minuto para a Martina nascer'
+        : 'minutos para a Martina nascer'
+      : isDaysZero
+        ? hours === 1
+          ? 'hora para a Martina nascer'
+          : 'horas para a Martina nascer'
+        : days === 1
+          ? 'dia para a Martina nascer'
+          : 'dias para a Martina nascer';
+  const subText = isMinutesZero
+    ? `.${pad3(milliseconds)}ms`
+    : isHoursZero
+      ? `e ${pad2(seconds)}s .${pad3(milliseconds)}`
+      : isDaysZero
+        ? `e ${pad2(minutes)}m ${pad2(seconds)}s .${pad3(milliseconds)}`
+        : `e ${hours}h ${pad2(minutes)}m ${pad2(seconds)}s .${pad3(milliseconds)}`;
 
   return (
     <div

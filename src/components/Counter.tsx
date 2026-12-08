@@ -5,7 +5,7 @@ interface CounterProps {
 }
 
 export function Counter({ countdown }: CounterProps) {
-  const { state, days, hours, minutes } = countdown;
+  const { state, days, hours, minutes, seconds, milliseconds } = countdown;
 
   if (state === 'today') {
     return (
@@ -39,38 +39,48 @@ export function Counter({ countdown }: CounterProps) {
     );
   }
 
+  const pad2 = (n: number) => String(n).padStart(2, '0');
+  const pad3 = (n: number) => String(n).padStart(3, '0');
+
   const isDaysZero = days === 0;
-  const isMinutesOnly = isDaysZero && hours === 0;
+  const isHoursZero = isDaysZero && hours === 0;
+  const isMinutesZero = isHoursZero && minutes === 0;
 
-  const mainNumber = isMinutesOnly
-    ? minutes > 0
+  const mainNumber = isMinutesZero
+    ? String(seconds)
+    : isHoursZero
       ? String(minutes)
-      : '< 1'
-    : isDaysZero
-      ? String(hours)
-      : String(days);
+      : isDaysZero
+        ? String(hours)
+        : String(days);
 
-  const unitLabel = isMinutesOnly
-    ? minutes <= 1
-      ? 'minuto para a'
-      : 'minutos para a'
-    : isDaysZero
-      ? hours === 1
-        ? 'hora para a'
-        : 'horas para a'
-      : days === 1
-        ? 'dia para a'
-        : 'dias para a';
+  const unitLabel = isMinutesZero
+    ? seconds === 1
+      ? 'segundo para a'
+      : 'segundos para a'
+    : isHoursZero
+      ? minutes === 1
+        ? 'minuto para a'
+        : 'minutos para a'
+      : isDaysZero
+        ? hours === 1
+          ? 'hora para a'
+          : 'horas para a'
+        : days === 1
+          ? 'dia para a'
+          : 'dias para a';
 
-  const subText = isMinutesOnly
-    ? null
-    : isDaysZero
-      ? `e ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`
-      : `e ${hours}h ${String(minutes).padStart(2, '0')}min`;
+  const subText = isMinutesZero
+    ? `.${pad3(milliseconds)}ms`
+    : isHoursZero
+      ? `e ${pad2(seconds)}s .${pad3(milliseconds)}`
+      : isDaysZero
+        ? `e ${pad2(minutes)}m ${pad2(seconds)}s .${pad3(milliseconds)}`
+        : `e ${hours}h ${pad2(minutes)}m ${pad2(seconds)}s .${pad3(milliseconds)}`;
 
   return (
     <section
-      aria-live="polite"
+      aria-live="off"
       className="relative z-20 flex flex-col items-center px-4 pt-[11.6dvh] text-center text-white"
     >
       <div
@@ -88,14 +98,12 @@ export function Counter({ countdown }: CounterProps) {
         <span className="block">Martina nascer</span>
       </h1>
 
-      {subText && (
-        <p
-          className="mt-[0.8dvh] font-semibold tabular-nums text-white drop-shadow-[0_2px_7px_rgba(15,23,42,0.32)]"
-          style={{ fontSize: 'clamp(0.88rem, 1.85dvh, 1.18rem)' }}
-        >
-          {subText}
-        </p>
-      )}
+      <p
+        className="mt-[0.8dvh] font-semibold tabular-nums text-white drop-shadow-[0_2px_7px_rgba(15,23,42,0.32)]"
+        style={{ fontSize: 'clamp(0.85rem, 1.8dvh, 1.15rem)' }}
+      >
+        {subText}
+      </p>
     </section>
   );
 }
