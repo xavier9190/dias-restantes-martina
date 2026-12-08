@@ -10,6 +10,7 @@ import { Sky } from './components/Sky';
 import { WidgetPage } from './components/WidgetPage';
 import { TARGET_DATE } from './config';
 import { DayStepperDebug, useDayStepperDebug } from './dev/DayStepperDebug'; // [TEMP DEBUG]
+import { NotificationTestDebug } from './dev/NotificationTestDebug'; // [TEMP NOTIFY DEBUG]
 import { getCountdown } from './lib/countdown';
 import { applyThemeColorMeta, getAutoTheme, type ThemeMode } from './lib/theme';
 
@@ -39,25 +40,35 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const refreshScene = () => {
+    const refreshCountdown = () => {
       setCountdown(getCountdown(debugClock.getNow(), TARGET_DATE));
+    };
+
+    const refreshTheme = () => {
       setTheme(getAutoTheme(new Date()));
     };
 
-    refreshScene();
-    const intervalId = window.setInterval(refreshScene, 60_000);
+    refreshCountdown();
+    refreshTheme();
+
+    const tickMs = countdown.state === 'counting' ? 50 : 60_000;
+    const tickId = window.setInterval(refreshCountdown, tickMs);
+    const themeId = window.setInterval(refreshTheme, 60_000);
+
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        refreshScene();
+        refreshCountdown();
+        refreshTheme();
       }
     };
 
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
-      window.clearInterval(intervalId);
+      window.clearInterval(tickId);
+      window.clearInterval(themeId);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [debugClock.getNow]);
+  }, [debugClock.getNow, countdown.state]);
 
   if (isWidgetRoute()) {
     return <WidgetPage countdown={countdown} theme={theme} />;
@@ -97,6 +108,8 @@ export default function App() {
         onJumpTarget={debugClock.jumpToTargetDay}
         onReset={debugClock.resetDays}
       />
+
+      <NotificationTestDebug countdown={countdown} /> {/* [TEMP NOTIFY DEBUG] */}
 
       <InstallModal onSubscriptionChange={setPushSubscribed} />
     </main>
