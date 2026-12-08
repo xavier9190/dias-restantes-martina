@@ -7,10 +7,21 @@ import { InstallModal } from './components/InstallModal';
 import { Mascots } from './components/Mascots';
 import { NotificationBell } from './components/NotificationBell';
 import { Sky } from './components/Sky';
+import { WidgetPage } from './components/WidgetPage';
 import { TARGET_DATE } from './config';
 import { DayStepperDebug, useDayStepperDebug } from './dev/DayStepperDebug'; // [TEMP DEBUG]
 import { getCountdown } from './lib/countdown';
 import { applyThemeColorMeta, getAutoTheme, type ThemeMode } from './lib/theme';
+
+function isWidgetRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const params = new URLSearchParams(window.location.search);
+  return (
+    window.location.pathname === '/widget' ||
+    window.location.pathname === '/widget/' ||
+    params.get('widget') === '1'
+  );
+}
 
 export default function App() {
   const debugClock = useDayStepperDebug(TARGET_DATE); // [TEMP DEBUG]
@@ -48,6 +59,10 @@ export default function App() {
     };
   }, [debugClock.getNow]);
 
+  if (isWidgetRoute()) {
+    return <WidgetPage countdown={countdown} theme={theme} />;
+  }
+
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden">
       <Sky theme={theme} countdownState={countdown.state} />
@@ -55,6 +70,20 @@ export default function App() {
       {isParty && <Confetti />}
 
       <NotificationBell externalSubscribed={pushSubscribed} />
+
+      <a
+        href="/widget"
+        aria-label="Configurar widget na tela inicial"
+        title="Widget na tela inicial"
+        className="fixed top-[max(0.75rem,env(safe-area-inset-top))] left-15 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/25 text-white shadow-sm backdrop-blur-md transition hover:bg-white/35 active:scale-95"
+      >
+        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </svg>
+      </a>
 
       <Counter countdown={countdown} />
       <Mascots isParty={isParty} />

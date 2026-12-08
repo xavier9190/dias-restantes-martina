@@ -9,6 +9,7 @@ PWA mobile-first de contagem regressiva para o nascimento da **Martina**, com te
 - **Contador em tempo real (`America/Recife`)**: exibe os dias em destaque e as horas logo abaixo; alterna automaticamente para **"HOJE DAREMOS OI A NOVA INTEGRANTE"** durante todo o dia **14/12/2026** e para **"Martina chegou! 💖"** com confetes após a data.
 - **Tema automático Dia / Noite**: entre **06:00 e 17:59** mostra o domo azul com sol e nuvens; entre **18:00 e 05:59** mostra o domo noturno com lua crescente, constelações e estrelas piscando, alternando automaticamente conforme o horário do dispositivo.
 - **PWA instalável & Offline**: usa `vite-plugin-pwa` com estratégia `injectManifest`, fontes locais (`@fontsource/fredoka`) e precache dos mascotes e ícones.
+- **Widget para Android e iPhone (`/widget`)**: tela de configuração com detecção automática de aparelho (iOS/Android), preview quadrado (`2×2`) e retangular (`4×2`) com todo o tema e os 3 mascotes menores, além dos endpoints `/api/widget` (JSON) e `/api/widget-image` (PNG em tempo real).
 - **Modal de instalação guiado**: detecta Android/Chrome (`beforeinstallprompt`) e iOS/Safari (passo a passo para *Adicionar à Tela de Início*).
 - **Notificações Web Push**:
   - Todo dia às **12:00 BRT** (`15:00 UTC`): *"Faltam X dias e Y horas para a Martina chegar 💖"* (ou *"Faltam só Y horas!"* quando `days === 0`).
