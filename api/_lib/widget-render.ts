@@ -39,17 +39,24 @@ export function getWidgetState(
   } else if (countdown.state === 'born') {
     headline = 'Martina chegou! 💖';
     subtitle = 'Bem-vinda ao mundo!';
+  } else if (countdown.days === 0 && countdown.hours === 0) {
+    headline =
+      countdown.minutes <= 1
+        ? 'Falta só 1 minuto'
+        : `Faltam ${countdown.minutes} minutos`;
+    subtitle = 'para a Martina nascer';
   } else if (countdown.days === 0) {
     headline =
       countdown.hours <= 1
         ? 'Falta só 1 hora'
         : `Faltam ${countdown.hours} horas`;
-    subtitle = 'para a Martina nascer';
+    subtitle = `e ${countdown.minutes} ${
+      countdown.minutes === 1 ? 'minuto' : 'minutos'
+    } para a Martina nascer`;
   } else {
     const dayLabel = countdown.days === 1 ? 'dia' : 'dias';
-    const hourLabel = countdown.hours === 1 ? 'hora' : 'horas';
     headline = `${countdown.days} ${dayLabel} para a Martina nascer`;
-    subtitle = `e ${countdown.hours} ${hourLabel}`;
+    subtitle = `e ${countdown.hours}h ${String(countdown.minutes).padStart(2, '0')}min`;
   }
 
   return { countdown, theme, headline, subtitle, targetDate: targetDateIso };
@@ -144,7 +151,8 @@ function buildBackdropSvg(params: {
   const isDay = theme === 'day';
   const isParty = countdown.state === 'today' || countdown.state === 'born';
   const isSmall = size === 'small';
-  const isHoursOnly = countdown.state === 'counting' && countdown.days === 0;
+  const isDaysZero = countdown.state === 'counting' && countdown.days === 0;
+  const isMinutesOnly = isDaysZero && countdown.hours === 0;
 
   const domeHeight = Math.round(height * 0.42);
   const hillTop = Math.round(height * 0.72);
@@ -203,28 +211,37 @@ function buildBackdropSvg(params: {
       <text x="${textX}" y="${Math.round(height * (isSmall ? 0.30 : 0.38))}" font-size="${fs}">Martina chegou! 💖</text>
     </g>`;
   } else {
-    const mainNum = isHoursOnly
-      ? countdown.hours > 0
-        ? String(countdown.hours)
+    const mainNum = isMinutesOnly
+      ? countdown.minutes > 0
+        ? String(countdown.minutes)
         : '< 1'
-      : String(countdown.days);
-    const unitLine = isHoursOnly
-      ? countdown.hours === 1
-        ? 'hora para a Martina'
-        : 'horas para a Martina'
-      : countdown.days === 1
-        ? 'dia para a Martina'
-        : 'dias para a Martina';
-    const hoursText =
-      countdown.hours === 1 ? 'e 1 hora' : `e ${countdown.hours} horas`;
+      : isDaysZero
+        ? String(countdown.hours)
+        : String(countdown.days);
+    const unitLine = isMinutesOnly
+      ? countdown.minutes <= 1
+        ? 'minuto para a Martina'
+        : 'minutos para a Martina'
+      : isDaysZero
+        ? countdown.hours === 1
+          ? 'hora para a Martina'
+          : 'horas para a Martina'
+        : countdown.days === 1
+          ? 'dia para a Martina'
+          : 'dias para a Martina';
+    const subText = isMinutesOnly
+      ? ''
+      : isDaysZero
+        ? `e ${countdown.minutes} ${countdown.minutes === 1 ? 'minuto' : 'minutos'}`
+        : `e ${countdown.hours}h ${String(countdown.minutes).padStart(2, '0')}min`;
 
     counterSvg = `<g filter="url(#txtShadow)" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">
       <text x="${textX}" y="${Math.round(height * (isSmall ? 0.29 : 0.34))}" font-size="${isSmall ? 78 : 96}" font-weight="900">${escapeXml(mainNum)}</text>
       <text x="${textX}" y="${Math.round(height * (isSmall ? 0.365 : 0.445))}" font-size="${isSmall ? 20 : 24}" font-weight="800">${escapeXml(unitLine)}</text>
       <text x="${textX}" y="${Math.round(height * (isSmall ? 0.425 : 0.52))}" font-size="${isSmall ? 20 : 24}" font-weight="800">nascer</text>
       ${
-        !isHoursOnly
-          ? `<text x="${textX}" y="${Math.round(height * (isSmall ? 0.475 : 0.59))}" font-size="${isSmall ? 14 : 17}" font-weight="700" opacity="0.95">${escapeXml(hoursText)}</text>`
+        subText
+          ? `<text x="${textX}" y="${Math.round(height * (isSmall ? 0.475 : 0.59))}" font-size="${isSmall ? 14 : 17}" font-weight="700" opacity="0.95">${escapeXml(subText)}</text>`
           : ''
       }
     </g>`;

@@ -5,7 +5,7 @@ interface CounterProps {
 }
 
 export function Counter({ countdown }: CounterProps) {
-  const { state, days, hours } = countdown;
+  const { state, days, hours, minutes } = countdown;
 
   if (state === 'today') {
     return (
@@ -39,17 +39,34 @@ export function Counter({ countdown }: CounterProps) {
     );
   }
 
-  const isHoursOnly = days === 0;
-  const mainNumber = isHoursOnly ? (hours > 0 ? String(hours) : '< 1') : String(days);
-  const unitLabel = isHoursOnly
-    ? hours === 1
-      ? 'hora para a'
-      : 'horas para a'
-    : days === 1
-      ? 'dia para a'
-      : 'dias para a';
+  const isDaysZero = days === 0;
+  const isMinutesOnly = isDaysZero && hours === 0;
 
-  const hoursSubtitle = hours === 1 ? 'e 1 hora' : `e ${hours} horas`;
+  const mainNumber = isMinutesOnly
+    ? minutes > 0
+      ? String(minutes)
+      : '< 1'
+    : isDaysZero
+      ? String(hours)
+      : String(days);
+
+  const unitLabel = isMinutesOnly
+    ? minutes <= 1
+      ? 'minuto para a'
+      : 'minutos para a'
+    : isDaysZero
+      ? hours === 1
+        ? 'hora para a'
+        : 'horas para a'
+      : days === 1
+        ? 'dia para a'
+        : 'dias para a';
+
+  const subText = isMinutesOnly
+    ? null
+    : isDaysZero
+      ? `e ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`
+      : `e ${hours}h ${String(minutes).padStart(2, '0')}min`;
 
   return (
     <section
@@ -71,12 +88,12 @@ export function Counter({ countdown }: CounterProps) {
         <span className="block">Martina nascer</span>
       </h1>
 
-      {!isHoursOnly && (
+      {subText && (
         <p
           className="mt-[0.8dvh] font-semibold tabular-nums text-white drop-shadow-[0_2px_7px_rgba(15,23,42,0.32)]"
           style={{ fontSize: 'clamp(0.88rem, 1.85dvh, 1.18rem)' }}
         >
-          {hoursSubtitle}
+          {subText}
         </p>
       )}
     </section>

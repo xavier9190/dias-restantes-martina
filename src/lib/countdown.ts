@@ -7,10 +7,12 @@ export interface CountdownResult {
   state: CountdownState;
   days: number;
   hours: number;
+  minutes: number;
 }
 
 export type NotificationMode = 'daily' | 'today';
 
+const MS_PER_MINUTE = 60_000;
 const MS_PER_HOUR = 3_600_000;
 const MS_PER_DAY = 86_400_000;
 
@@ -37,18 +39,19 @@ export function getCountdown(
   const targetKey = toRecifeDateKey(target);
 
   if (nowKey === targetKey) {
-    return { state: 'today', days: 0, hours: 0 };
+    return { state: 'today', days: 0, hours: 0, minutes: 0 };
   }
 
   if (nowKey > targetKey) {
-    return { state: 'born', days: 0, hours: 0 };
+    return { state: 'born', days: 0, hours: 0, minutes: 0 };
   }
 
   const diff = Math.max(0, target.getTime() - now.getTime());
   const days = Math.floor(diff / MS_PER_DAY);
   const hours = Math.floor((diff % MS_PER_DAY) / MS_PER_HOUR);
+  const minutes = Math.floor((diff % MS_PER_HOUR) / MS_PER_MINUTE);
 
-  return { state: 'counting', days, hours };
+  return { state: 'counting', days, hours, minutes };
 }
 
 /**

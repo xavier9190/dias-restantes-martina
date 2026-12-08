@@ -12,29 +12,33 @@ describe('getCountdown', () => {
       state: 'counting',
       days: 7,
       hours: 0,
+      minutes: 0,
     });
 
-    const sevenDaysTwelveHours = new Date('2026-12-06T12:00:00-03:00');
+    const sevenDaysTwelveHours = new Date('2026-12-06T11:35:00-03:00');
     expect(getCountdown(sevenDaysTwelveHours, DEFAULT_TARGET_DATE)).toEqual({
       state: 'counting',
       days: 7,
       hours: 12,
+      minutes: 25,
     });
   });
 
-  it('calcula corretamente 1 dia antes e horas restantes', () => {
+  it('calcula corretamente 1 dia antes, horas e minutos restantes', () => {
     const oneDayExact = new Date('2026-12-13T00:00:00-03:00');
     expect(getCountdown(oneDayExact, DEFAULT_TARGET_DATE)).toEqual({
       state: 'counting',
       days: 1,
       hours: 0,
+      minutes: 0,
     });
 
-    const oneDayAndHalf = new Date('2026-12-12T12:00:00-03:00');
+    const oneDayAndHalf = new Date('2026-12-12T11:45:00-03:00');
     expect(getCountdown(oneDayAndHalf, DEFAULT_TARGET_DATE)).toEqual({
       state: 'counting',
       days: 1,
       hours: 12,
+      minutes: 15,
     });
 
     const samePrevDay = new Date('2026-12-13T10:30:00-03:00');
@@ -42,6 +46,7 @@ describe('getCountdown', () => {
       state: 'counting',
       days: 0,
       hours: 13,
+      minutes: 30,
     });
   });
 
@@ -56,6 +61,7 @@ describe('getCountdown', () => {
         state: 'today',
         days: 0,
         hours: 0,
+        minutes: 0,
       });
     }
   });
@@ -68,11 +74,13 @@ describe('getCountdown', () => {
       state: 'born',
       days: 0,
       hours: 0,
+      minutes: 0,
     });
     expect(getCountdown(nextYear, DEFAULT_TARGET_DATE)).toEqual({
       state: 'born',
       days: 0,
       hours: 0,
+      minutes: 0,
     });
   });
 });
@@ -80,28 +88,40 @@ describe('getCountdown', () => {
 describe('formatNotificationMessage', () => {
   it('formata mensagem diária com plural e singular corretos', () => {
     expect(
-      formatNotificationMessage({ state: 'counting', days: 7, hours: 12 }, 'daily')
+      formatNotificationMessage(
+        { state: 'counting', days: 7, hours: 12, minutes: 0 },
+        'daily'
+      )
     ).toEqual({
       title: 'Contagem da Martina',
       body: 'Faltam 7 dias e 12 horas para a Martina chegar 💖',
     });
 
     expect(
-      formatNotificationMessage({ state: 'counting', days: 1, hours: 1 }, 'daily')
+      formatNotificationMessage(
+        { state: 'counting', days: 1, hours: 1, minutes: 10 },
+        'daily'
+      )
     ).toEqual({
       title: 'Contagem da Martina',
       body: 'Falta 1 dia e 1 hora para a Martina chegar 💖',
     });
 
     expect(
-      formatNotificationMessage({ state: 'counting', days: 0, hours: 12 }, 'daily')
+      formatNotificationMessage(
+        { state: 'counting', days: 0, hours: 12, minutes: 30 },
+        'daily'
+      )
     ).toEqual({
       title: 'Contagem da Martina',
       body: 'Faltam só 12 horas!',
     });
 
     expect(
-      formatNotificationMessage({ state: 'counting', days: 0, hours: 1 }, 'daily')
+      formatNotificationMessage(
+        { state: 'counting', days: 0, hours: 1, minutes: 5 },
+        'daily'
+      )
     ).toEqual({
       title: 'Contagem da Martina',
       body: 'Falta só 1 hora! 💖',
@@ -110,25 +130,40 @@ describe('formatNotificationMessage', () => {
 
   it('bloqueia notificação diária no dia 14 e depois do dia 14', () => {
     expect(
-      formatNotificationMessage({ state: 'today', days: 0, hours: 0 }, 'daily')
+      formatNotificationMessage(
+        { state: 'today', days: 0, hours: 0, minutes: 0 },
+        'daily'
+      )
     ).toBeNull();
     expect(
-      formatNotificationMessage({ state: 'born', days: 0, hours: 0 }, 'daily')
+      formatNotificationMessage(
+        { state: 'born', days: 0, hours: 0, minutes: 0 },
+        'daily'
+      )
     ).toBeNull();
   });
 
   it('envia notificação especial apenas no dia 14', () => {
     expect(
-      formatNotificationMessage({ state: 'today', days: 0, hours: 0 }, 'today')
+      formatNotificationMessage(
+        { state: 'today', days: 0, hours: 0, minutes: 0 },
+        'today'
+      )
     ).toEqual({
       title: 'Contagem da Martina',
       body: 'HOJE DAREMOS OI A NOVA INTEGRANTE 🎉',
     });
     expect(
-      formatNotificationMessage({ state: 'counting', days: 1, hours: 0 }, 'today')
+      formatNotificationMessage(
+        { state: 'counting', days: 1, hours: 0, minutes: 0 },
+        'today'
+      )
     ).toBeNull();
     expect(
-      formatNotificationMessage({ state: 'born', days: 0, hours: 0 }, 'today')
+      formatNotificationMessage(
+        { state: 'born', days: 0, hours: 0, minutes: 0 },
+        'today'
+      )
     ).toBeNull();
   });
 });
