@@ -75,6 +75,24 @@
   }
 }
 
+@keyframes confetti-pop {
+  0% {
+    transform: translate(0, 0) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--pop-x, 40px), var(--pop-y, -90px)) scale(1.08) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--pop-x, 40px) * 1.45), 140px) scale(0.8) rotate(420deg);
+    opacity: 0;
+  }
+}
+
 .animate-mascot-horse {
   animation: mascot-float 4.2s ease-in-out infinite;
   will-change: transform;
@@ -106,6 +124,10 @@
   animation: confetti-fall var(--confetti-duration, 4.5s) linear var(--confetti-delay, 0s) infinite;
 }
 
+.animate-confetti-pop {
+  animation: confetti-pop var(--pop-duration, 2.3s) cubic-bezier(0.18, 0.85, 0.35, 1) var(--pop-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-mascot-horse,
   .animate-mascot-sheep,
@@ -113,7 +135,8 @@
   .animate-twinkle,
   .animate-cloud-drift,
   .animate-gentle-pulse,
-  .animate-confetti {
+  .animate-confetti,
+  .animate-confetti-pop {
     animation: none !important;
   }
 }

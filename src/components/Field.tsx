@@ -31,7 +31,11 @@ function GrassTuft({ left, top }: { left: string; top: string }) {
   );
 }
 
-export function Field() {
+interface FieldProps {
+  isParty?: boolean;
+}
+
+export function Field({ isParty = false }: FieldProps) {
   return (
     <div
       aria-hidden="true"
@@ -54,7 +58,7 @@ export function Field() {
         {GRASS_TUFTS.map((tuft, idx) => (
           <GrassTuft key={idx} left={tuft.left} top={tuft.top} />
         ))}
-        <Herd />
+        <Herd isParty={isParty} />
       </div>
     </div>
   );

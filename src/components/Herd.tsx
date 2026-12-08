@@ -206,7 +206,58 @@ function MiniSheep({ x, y, scale = 1, flip = false }: MiniAnimalProps) {
   );
 }
 
-export function Herd() {
+interface HerdProps {
+  isParty?: boolean;
+}
+
+function PartyImage({
+  href,
+  x,
+  y,
+  scale = 1,
+  flip = false,
+}: MiniAnimalProps & { href: string }) {
+  const transform = flip
+    ? `translate(${x} ${y}) scale(${-scale} ${scale})`
+    : `translate(${x} ${y}) scale(${scale})`;
+
+  return (
+    <g transform={transform}>
+      <image href={href} x={-24} y={-28} width={48} height={46} />
+    </g>
+  );
+}
+
+export function Herd({ isParty = false }: HerdProps) {
+  if (isParty) {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 400 130"
+        preserveAspectRatio="xMidYMin meet"
+        className="pointer-events-none absolute inset-x-0 top-0 z-10 h-full w-full"
+      >
+        {/* 4 vaquinhas com chapéu de festa */}
+        <PartyImage href="/herd/mini-vaquinha-festa.svg" x={62} y={56} scale={0.94} />
+        <PartyImage href="/herd/mini-vaquinha-festa.svg" x={126} y={35} scale={0.92} />
+        <PartyImage href="/herd/mini-vaquinha-festa.svg" x={232} y={28} scale={0.9} flip />
+        <PartyImage href="/herd/mini-vaquinha-festa.svg" x={338} y={58} scale={0.94} flip />
+
+        {/* 4 cavalinhos com chapéu de festa */}
+        <PartyImage href="/herd/mini-cavalo-festa.svg" x={178} y={16} scale={0.86} />
+        <PartyImage href="/herd/mini-cavalo-festa.svg" x={278} y={18} scale={0.86} />
+        <PartyImage href="/herd/mini-cavalo-festa.svg" x={156} y={76} scale={0.92} />
+        <PartyImage href="/herd/mini-cavalo-festa.svg" x={252} y={74} scale={0.92} />
+
+        {/* 4 ovelhinhas com chapéu de festa */}
+        <PartyImage href="/herd/mini-ovelha-festa.svg" x={102} y={78} scale={0.92} />
+        <PartyImage href="/herd/mini-ovelha-festa.svg" x={204} y={54} scale={0.94} />
+        <PartyImage href="/herd/mini-ovelha-festa.svg" x={302} y={42} scale={0.88} flip />
+        <PartyImage href="/herd/mini-ovelha-festa.svg" x={296} y={79} scale={0.92} flip />
+      </svg>
+    );
+  }
+
   return (
     <svg
       aria-hidden="true"

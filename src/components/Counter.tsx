@@ -1,22 +1,8 @@
-import type { CSSProperties } from 'react';
 import type { CountdownResult } from '../lib/countdown';
 
 interface CounterProps {
   countdown: CountdownResult;
 }
-
-const CONFETTI_PIECES = [
-  { left: '8%', color: '#F472B6', delay: '0s', duration: '4.2s' },
-  { left: '16%', color: '#FDE047', delay: '-1.3s', duration: '4.8s' },
-  { left: '25%', color: '#60A5FA', delay: '-2.6s', duration: '4.1s' },
-  { left: '34%', color: '#4ADE80', delay: '-0.7s', duration: '5.0s' },
-  { left: '43%', color: '#F472B6', delay: '-3.1s', duration: '4.4s' },
-  { left: '54%', color: '#C084FC', delay: '-1.8s', duration: '4.7s' },
-  { left: '63%', color: '#FDE047', delay: '-0.4s', duration: '4.3s' },
-  { left: '72%', color: '#60A5FA', delay: '-2.2s', duration: '4.9s' },
-  { left: '81%', color: '#4ADE80', delay: '-3.5s', duration: '4.5s' },
-  { left: '90%', color: '#FB7185', delay: '-1.1s', duration: '4.6s' },
-];
 
 export function Counter({ countdown }: CounterProps) {
   const { state, days, hours } = countdown;
@@ -25,10 +11,10 @@ export function Counter({ countdown }: CounterProps) {
     return (
       <section
         aria-live="polite"
-        className="relative z-20 flex flex-col items-center justify-center px-6 pt-[13dvh] text-center text-white"
+        className="relative z-20 flex flex-col items-center justify-center px-6 pt-[12.5dvh] text-center text-white"
       >
         <h1
-          className="animate-gentle-pulse max-w-[16ch] font-bold uppercase tracking-wide leading-[1.12] drop-shadow-[0_4px_14px_rgba(15,23,42,0.3)]"
+          className="animate-gentle-pulse max-w-[16ch] font-bold uppercase tracking-wide leading-[1.12] drop-shadow-[0_4px_14px_rgba(15,23,42,0.34)]"
           style={{ fontSize: 'clamp(1.75rem, 4.6dvh, 3.1rem)' }}
         >
           HOJE DAREMOS OI A NOVA INTEGRANTE
@@ -39,35 +25,17 @@ export function Counter({ countdown }: CounterProps) {
 
   if (state === 'born') {
     return (
-      <>
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
-          {CONFETTI_PIECES.map((piece, idx) => (
-            <span
-              key={idx}
-              className="animate-confetti absolute top-0 h-3 w-2 rounded-sm"
-              style={
-                {
-                  left: piece.left,
-                  backgroundColor: piece.color,
-                  '--confetti-delay': piece.delay,
-                  '--confetti-duration': piece.duration,
-                } as CSSProperties
-              }
-            />
-          ))}
-        </div>
-        <section
-          aria-live="polite"
-          className="relative z-20 flex flex-col items-center justify-center px-6 pt-[15dvh] text-center text-white"
+      <section
+        aria-live="polite"
+        className="relative z-20 flex flex-col items-center justify-center px-6 pt-[15dvh] text-center text-white"
+      >
+        <h1
+          className="animate-gentle-pulse font-bold leading-[1.15] drop-shadow-[0_4px_14px_rgba(15,23,42,0.32)]"
+          style={{ fontSize: 'clamp(2.1rem, 5.4dvh, 3.6rem)' }}
         >
-          <h1
-            className="animate-gentle-pulse font-bold leading-[1.15] drop-shadow-[0_4px_14px_rgba(15,23,42,0.28)]"
-            style={{ fontSize: 'clamp(2.1rem, 5.4dvh, 3.6rem)' }}
-          >
-            Martina chegou! 💖
-          </h1>
-        </section>
-      </>
+          Martina chegou! 💖
+        </h1>
+      </section>
     );
   }
 
@@ -81,8 +49,7 @@ export function Counter({ countdown }: CounterProps) {
       ? 'dia para a'
       : 'dias para a';
 
-  const hoursSubtitle =
-    hours === 1 ? 'e 1 hora' : `e ${hours} horas`;
+  const hoursSubtitle = hours === 1 ? 'e 1 hora' : `e ${hours} horas`;
 
   return (
     <section
