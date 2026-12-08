@@ -218,16 +218,13 @@ export function InstallModal({ onSubscriptionChange }: InstallModalProps) {
                 </ol>
                 <p className="rounded-xl bg-pink-100/80 px-2.5 py-2 text-xs text-pink-900">
                   💡 Os avisos diários no iPhone só funcionam depois de instalar e
-                  abrir o app pelo ícone na Tela de Início. Para postar foto ou
-                  mini vídeo no Instagram, toque no ícone 📤 no canto superior
-                  direito.
+                  abrir o app pelo ícone na Tela de Início.
                 </p>
               </div>
             ) : (
               <p className="mt-2 text-center text-sm leading-relaxed text-slate-600">
-                Instale o app na tela inicial para acompanhar offline, receber
-                avisos diários e usar o botão no canto superior direito para
-                postar foto ou mini vídeo da contagem no Instagram.
+                Instale o app na tela inicial para ver a contagem offline e
+                receber avisos diários até o dia 14/12.
               </p>
             )}
 
