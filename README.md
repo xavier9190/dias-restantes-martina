@@ -7,7 +7,7 @@ PWA mobile-first de contagem regressiva para o nascimento da **Martina**, com te
 ## ✨ Funcionalidades
 
 - **Contador em tempo real (`America/Recife`)**: exibe os dias em destaque e as horas logo abaixo; alterna automaticamente para **"HOJE DAREMOS OI A NOVA INTEGRANTE"** durante todo o dia **14/12/2026** e para **"Martina chegou! 💖"** com confetes após a data.
-- **Tema automático Dia / Noite**: entre **06:00 e 17:59** mostra o domo azul com sol e nuvens; entre **18:00 e 05:59** mostra o domo noturno com lua crescente, constelações e estrelas piscando. Há um botão discreto no canto superior direito para testar ambos os temas manualmente (a escolha não é persistida ao reabrir).
+- **Tema automático Dia / Noite**: entre **06:00 e 17:59** mostra o domo azul com sol e nuvens; entre **18:00 e 05:59** mostra o domo noturno com lua crescente, constelações e estrelas piscando, alternando automaticamente conforme o horário do dispositivo.
 - **PWA instalável & Offline**: usa `vite-plugin-pwa` com estratégia `injectManifest`, fontes locais (`@fontsource/fredoka`) e precache dos mascotes e ícones.
 - **Modal de instalação guiado**: detecta Android/Chrome (`beforeinstallprompt`) e iOS/Safari (passo a passo para *Adicionar à Tela de Início*).
 - **Notificações Web Push**:
@@ -85,12 +85,27 @@ No plano gratuito (**Hobby**) da Vercel, os **Vercel Crons** podem sofrer atraso
 
 Se você quiser **horário exato**, use um agendador externo gratuito como o [cron-job.org](https://cron-job.org):
 1. Crie dois jobs HTTP `GET`:
-   - **Diário (12:00 America/Recife):** `https://<seu-dominio>.vercel.app/api/cron/notify?mode=daily`
-   - **Dia 14/12 (06:00 America/Recife):** `https://<seu-dominio>.vercel.app/api/cron/notify?mode=today`
+   - **Diário (12:00 America/Recife):** `https://martina-baby.vercel.app/api/cron/notify?mode=daily`
+   - **Dia 14/12 (06:00 America/Recife):** `https://martina-baby.vercel.app/api/cron/notify?mode=today`
 2. Em **Advanced → Headers**, adicione:
    - Key: `Authorization`
    - Value: `Bearer <SEU_CRON_SECRET>`
 3. *(Opcional)* Se optar apenas pelo agendador externo, você pode remover o bloco `crons` do `vercel.json` para evitar disparos duplicados no mesmo dia.
+
+---
+
+## 🤖 CI/CD automático (GitHub Actions → `martina-baby.vercel.app`)
+
+O workflow [`.github/workflows/deploy-vercel.yml`](./.github/workflows/deploy-vercel.yml) roda automaticamente a cada push na branch `main`:
+
+1. Executa `npm run typecheck`, `npm test` e `npm run build`.
+2. Faz o build de produção na Vercel e atualiza automaticamente o alias **`https://martina-baby.vercel.app`**.
+
+Para ativar o deploy automático no GitHub, cadastre **3 Secrets** em **Settings → Secrets and variables → Actions** do repositório:
+- `VERCEL_TOKEN`: token gerado em **Vercel → Account Settings → Tokens**.
+- `VERCEL_ORG_ID`: ID da conta/time na Vercel (obtido em `vercel link` → `.vercel/project.json` ou nas configurações do time).
+- `VERCEL_PROJECT_ID`: ID do projeto na Vercel (em **Project Settings → General** ou `.vercel/project.json`).
+- Garanta também que o domínio **`martina-baby.vercel.app`** esteja associado ao projeto em **Vercel → Project Settings → Domains**.
 
 ---
 

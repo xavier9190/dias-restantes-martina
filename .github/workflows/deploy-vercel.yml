@@ -1,0 +1,85 @@
+name: CI/CD — Build e Deploy Vercel
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: vercel-prod-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: Typecheck, Testes e Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar tipos TypeScript
+        run: npm run typecheck
+
+      - name: Rodar testes unitários (Vitest)
+        run: npm test
+
+      - name: Gerar build de produção PWA
+        run: npm run build
+
+  deploy:
+    name: Deploy Produção Vercel (martina-baby.vercel.app)
+    needs: ci
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validar secrets da Vercel
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Secrets obrigatórios não configurados: VERCEL_TOKEN, VERCEL_ORG_ID e VERCEL_PROJECT_ID."
+            exit 1
+          fi
+
+      - name: Instalar Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Baixar variáveis e configuração de produção da Vercel
+        run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+
+      - name: Build do projeto no formato Vercel
+        run: vercel build --prod --token="$VERCEL_TOKEN"
+
+      - name: Publicar deploy de produção e atualizar alias martina-baby.vercel.app
+        run: |
+          DEPLOY_URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
+          echo "Deploy publicado em: $DEPLOY_URL"
+          vercel alias set "$DEPLOY_URL" martina-baby.vercel.app --token="$VERCEL_TOKEN"
+          echo "### 🚀 Deploy concluído" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Produção:** https://martina-baby.vercel.app" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **Deployment URL:** $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"
