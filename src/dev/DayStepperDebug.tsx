@@ -3,10 +3,12 @@ import { TIMEZONE } from '../lib/countdown';
 
 /**
  * CONTROLE TEMPORÁRIO PARA TESTES (pular/voltar dias).
- * Para remover no futuro:
+ * Para reativar rapidamente: altere `ENABLE_DAY_STEPPER_DEBUG` para `true`.
+ * Para remover definitivamente no futuro:
  * 1) Delete este arquivo (`src/dev/DayStepperDebug.tsx`).
  * 2) Em `src/App.tsx`, remova as linhas marcadas com `[TEMP DEBUG]`.
  */
+export const ENABLE_DAY_STEPPER_DEBUG = false;
 
 const MS_PER_DAY = 86_400_000;
 
@@ -32,15 +34,20 @@ export function useDayStepperDebug(targetDateIso: string) {
   const [dayOffset, setDayOffset] = useState(0);
 
   const getNow = useCallback(
-    () => new Date(Date.now() + dayOffset * MS_PER_DAY),
+    () =>
+      ENABLE_DAY_STEPPER_DEBUG
+        ? new Date(Date.now() + dayOffset * MS_PER_DAY)
+        : new Date(),
     [dayOffset]
   );
 
   const stepDays = useCallback((delta: number) => {
+    if (!ENABLE_DAY_STEPPER_DEBUG) return;
     setDayOffset((prev) => prev + delta);
   }, []);
 
   const jumpToTargetDay = useCallback(() => {
+    if (!ENABLE_DAY_STEPPER_DEBUG) return;
     const todayIndex = parseDayIndex(new Date());
     const targetIndex = parseDayIndex(new Date(targetDateIso));
     setDayOffset(targetIndex - todayIndex);
@@ -68,6 +75,10 @@ export function DayStepperDebug({
   onJumpTarget,
   onReset,
 }: DayStepperDebugProps) {
+  if (!ENABLE_DAY_STEPPER_DEBUG) {
+    return null;
+  }
+
   const offsetText =
     dayOffset === 0 ? 'hoje' : dayOffset > 0 ? `+${dayOffset}d` : `${dayOffset}d`;
 

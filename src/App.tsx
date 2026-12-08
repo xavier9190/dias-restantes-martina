@@ -7,7 +7,6 @@ import { InstallModal } from './components/InstallModal';
 import { Mascots } from './components/Mascots';
 import { NotificationBell } from './components/NotificationBell';
 import { Sky } from './components/Sky';
-import { ThemeToggle } from './components/ThemeToggle';
 import { TARGET_DATE } from './config';
 import { DayStepperDebug, useDayStepperDebug } from './dev/DayStepperDebug'; // [TEMP DEBUG]
 import { getCountdown } from './lib/countdown';
@@ -18,7 +17,7 @@ export default function App() {
   const [countdown, setCountdown] = useState(() =>
     getCountdown(debugClock.getNow(), TARGET_DATE)
   );
-  // Ao abrir o app, sempre usa o horário real do dispositivo (sem persistir escolha manual)
+  // Tema automático estrito conforme horário real do dispositivo (06:00–17:59 dia, 18:00–05:59 noite)
   const [theme, setTheme] = useState<ThemeMode>(() => getAutoTheme(new Date()));
   const [pushSubscribed, setPushSubscribed] = useState(false);
 
@@ -29,15 +28,16 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const refreshCountdown = () => {
+    const refreshScene = () => {
       setCountdown(getCountdown(debugClock.getNow(), TARGET_DATE));
+      setTheme(getAutoTheme(new Date()));
     };
 
-    refreshCountdown();
-    const intervalId = window.setInterval(refreshCountdown, 60_000);
+    refreshScene();
+    const intervalId = window.setInterval(refreshScene, 60_000);
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        refreshCountdown();
+        refreshScene();
       }
     };
 
@@ -55,10 +55,6 @@ export default function App() {
       {isParty && <Confetti />}
 
       <NotificationBell externalSubscribed={pushSubscribed} />
-      <ThemeToggle
-        theme={theme}
-        onToggle={() => setTheme((prev) => (prev === 'day' ? 'night' : 'day'))}
-      />
 
       <Counter countdown={countdown} />
       <Mascots isParty={isParty} />
