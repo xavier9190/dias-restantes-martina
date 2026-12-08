@@ -6,6 +6,7 @@ import { Field } from './components/Field';
 import { InstallModal } from './components/InstallModal';
 import { Mascots } from './components/Mascots';
 import { NotificationBell } from './components/NotificationBell';
+import { ShareButton } from './components/ShareButton';
 import { Sky } from './components/Sky';
 import { WidgetPage } from './components/WidgetPage';
 import { TARGET_DATE } from './config';
@@ -95,6 +96,12 @@ export default function App() {
           <rect x="14" y="14" width="7" height="7" rx="1.5" />
         </svg>
       </a>
+
+      <ShareButton
+        targetDateIso={TARGET_DATE}
+        getNow={debugClock.getNow}
+        theme={theme}
+      />
 
       <Counter countdown={countdown} />
       <Mascots isParty={isParty} />
