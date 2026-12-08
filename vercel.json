@@ -1,4 +1,15 @@
 {
+  "functions": {
+    "api/widget-image.ts": {
+      "includeFiles": "api/_assets/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/widget",
+      "destination": "/index.html"
+    }
+  ],
   "crons": [
     {
       "path": "/api/cron/notify?mode=daily",
